@@ -1,0 +1,320 @@
+{
+  "name": "zovo-tailwind-config-viewer",
+  "displayName": "Tailwind CSS Config Inspector",
+  "description": "Inspect tailwind.config.js, .ts, .mjs and .cjs files offline in VS Code: theme colors with hex swatches, spacing, fonts, breakpoints, content globs, darkMode, plugins, safelist and static performance findings without Node or Tailwind CLI.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/tailwind-config-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/tailwind-config-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/tailwind-config-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "tailwind",
+    "tailwindcss",
+    "tailwind.config",
+    "css",
+    "design-tokens",
+    "colors",
+    "breakpoints",
+    "inspector"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-twview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-twview.viewer",
+        "displayName": "Tailwind CSS Config Inspector",
+        "selector": [
+          {
+            "filenamePattern": "tailwind.config.js"
+          },
+          {
+            "filenamePattern": "tailwind.config.ts"
+          },
+          {
+            "filenamePattern": "tailwind.config.mjs"
+          },
+          {
+            "filenamePattern": "tailwind.config.cjs"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoTwview.openWith",
+        "title": "Open in Tailwind CSS Config Inspector",
+        "category": "Tailwind CSS Config Inspector",
+        "icon": "$(symbol-color)"
+      },
+      {
+        "command": "zovoTwview.openSample",
+        "title": "Open the Sample tailwind.config.ts File",
+        "category": "Tailwind CSS Config Inspector"
+      },
+      {
+        "command": "zovoTwview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Tailwind CSS Config Inspector"
+      },
+      {
+        "command": "zovoTwview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Tailwind CSS Config Inspector"
+      },
+      {
+        "command": "zovoTwview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Tailwind CSS Config Inspector"
+      },
+      {
+        "command": "zovoTwview.auditTailwind",
+        "title": "Audit Tailwind config performance (Pro, 1 free try)",
+        "category": "Tailwind CSS Config Inspector"
+      },
+      {
+        "command": "zovoTwview.diffConfigs",
+        "title": "Compare two Tailwind configs (Pro, 1 free try)",
+        "category": "Tailwind CSS Config Inspector"
+      },
+      {
+        "command": "zovoTwview.exportDesignTokens",
+        "title": "Export design token inventory (Pro, 1 free try)",
+        "category": "Tailwind CSS Config Inspector"
+      },
+      {
+        "command": "zovoTwview.zovoPro.auditTailwind",
+        "title": "Zovo Pro: Audit Tailwind config performance"
+      },
+      {
+        "command": "zovoTwview.zovoPro.diffConfigs",
+        "title": "Zovo Pro: Compare two Tailwind configs"
+      },
+      {
+        "command": "zovoTwview.zovoPro.exportDesignTokens",
+        "title": "Zovo Pro: Export design token inventory"
+      },
+      {
+        "command": "zovoTwview.zovoTitle.auditTailwind",
+        "title": "Zovo Pro: Audit Tailwind config performance"
+      },
+      {
+        "command": "zovoTwview.zovoTitle.diffConfigs",
+        "title": "Zovo Pro: Compare two Tailwind configs"
+      },
+      {
+        "command": "zovoTwview.zovoTitle.exportDesignTokens",
+        "title": "Zovo Pro: Export design token inventory"
+      },
+      {
+        "command": "zovoTwview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoTwview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoTwview.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoTwview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoTwview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoTwview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoTwview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoTwview.zovoTitle.auditTailwind",
+          "when": "activeCustomEditorId == 'zovo-twview.viewer' && config.zovoTwview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoTwview.zovoTitle.diffConfigs",
+          "when": "activeCustomEditorId == 'zovo-twview.viewer' && config.zovoTwview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoTwview.zovoTitle.exportDesignTokens",
+          "when": "activeCustomEditorId == 'zovo-twview.viewer' && config.zovoTwview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoTwview.openWith",
+          "when": "resourceFilename =~ /^tailwind\\.config\\.(js|ts|mjs|cjs)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoTwview.zovoPro.auditTailwind",
+          "when": "resourceFilename =~ /^tailwind\\.config\\.(js|ts|mjs|cjs)$/i && !explorerResourceIsFolder && config.zovoTwview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoTwview.zovoPro.diffConfigs",
+          "when": "resourceFilename =~ /^tailwind\\.config\\.(js|ts|mjs|cjs)$/i && !explorerResourceIsFolder && config.zovoTwview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoTwview.zovoPro.exportDesignTokens",
+          "when": "resourceFilename =~ /^tailwind\\.config\\.(js|ts|mjs|cjs)$/i && !explorerResourceIsFolder && config.zovoTwview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoTwview.auditTailwind",
+          "when": "config.zovoTwview.showProTools"
+        },
+        {
+          "command": "zovoTwview.diffConfigs",
+          "when": "config.zovoTwview.showProTools"
+        },
+        {
+          "command": "zovoTwview.exportDesignTokens",
+          "when": "config.zovoTwview.showProTools"
+        },
+        {
+          "command": "zovoTwview.zovoPro.auditTailwind",
+          "when": "false"
+        },
+        {
+          "command": "zovoTwview.zovoPro.diffConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoTwview.zovoPro.exportDesignTokens",
+          "when": "false"
+        },
+        {
+          "command": "zovoTwview.zovoTitle.auditTailwind",
+          "when": "false"
+        },
+        {
+          "command": "zovoTwview.zovoTitle.diffConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoTwview.zovoTitle.exportDesignTokens",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Tailwind CSS Config Inspector",
+      "properties": {
+        "zovoTwview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Files up to this size open in Tailwind CSS Config Inspector."
+        },
+        "zovoTwview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Configuration entries shown on one page."
+        },
+        "zovoTwview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (Tailwind audit, config diff and design token export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoTwview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoTwview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.twview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoTwview.start",
+        "title": "Get started with Tailwind CSS Config Inspector",
+        "description": "Inspect tailwind.config.js, tailwind.config.ts, tailwind.config.mjs and tailwind.config.cjs files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a tailwind.config file",
+            "description": "Click any tailwind.config.js, tailwind.config.ts, tailwind.config.mjs or tailwind.config.cjs file in the Explorer, or run Open in Tailwind CSS Config Inspector.\n[Open the sample tailwind.config.ts file](command:zovoTwview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A tailwind.config.ts file open in the viewer showing theme colors with hex swatches, spacing, fonts, screens, content globs, darkMode, plugins, safelist and static findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoTwview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
